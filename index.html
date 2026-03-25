@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RuralLearn AI Tutor</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .glass { background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(8px); }
+    
+    @keyframes shimmer {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+    .animate-shimmer {
+      position: relative;
+      overflow: hidden;
+    }
+    .animate-shimmer::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.4) 50%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      animation: shimmer 2s infinite;
+    }
+
+    @keyframes badge-pop {
+      0% { transform: scale(0.5); opacity: 0; }
+      70% { transform: scale(1.2); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .badge-pop {
+      animation: badge-pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    @keyframes glow-pulse {
+      0%, 100% { filter: drop-shadow(0 0 2px #6366f1); }
+      50% { filter: drop-shadow(0 0 10px #818cf8); }
+    }
+    .glow-badge {
+      animation: glow-pulse 2s infinite ease-in-out;
+    }
+
+    /* Print Styles for PDF Export */
+    @media print {
+      body {
+        background: white !important;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+      }
+      
+      .print\\:hidden {
+        display: none !important;
+      }
+      
+      /* Hide navigation and non-essential elements */
+      nav, header:not(#analytics-content header), footer, button {
+        display: none !important;
+      }
+      
+      /* Ensure analytics content prints well */
+      #analytics-content {
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+        padding: 20px;
+      }
+      
+      /* Prevent page breaks inside important elements */
+      .space-y-8 > div {
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
+      
+      /* Ensure colors are preserved */
+      .bg-red-50, .bg-emerald-50, .bg-blue-50,
+      .bg-red-500, .bg-emerald-500, .bg-blue-500,
+      .bg-indigo-600, .bg-slate-50 {
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+      }
+      
+      /* Make charts visible */
+      svg {
+        max-width: 100%;
+      }
+    }
+  </style>
+<script type="importmap">
+{
+  "imports": {
+    "recharts": "https://esm.sh/recharts@^3.7.0",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "react": "https://esm.sh/react@^19.2.4",
+    "@google/genai": "https://esm.sh/@google/genai@^1.40.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body class="bg-slate-50 text-slate-900">
+  <div id="root"></div>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>

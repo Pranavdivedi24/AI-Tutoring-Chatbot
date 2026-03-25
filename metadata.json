@@ -1,0 +1,7 @@
+{
+  "name": "RuralLearn AI Tutor Pro",
+  "description": "An advanced adaptive AI tutoring platform for rural students featuring voice interaction, gamification, offline support, and teacher insights.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}
